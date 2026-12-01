@@ -2,9 +2,9 @@
 Contributors: webberzone, Ajay
 Tags: search, Better Search, related search, relevant search, relevance
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.6.1
+Stable tag: 4.6.2
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -131,6 +131,18 @@ Better Search includes a very cool profanity filter using the script from [Banbu
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/better-search)
 
 == Changelog ==
+
+= 4.6.2 =
+
+**Changed**
+
+* Admin confirmations and operation results now use accessible dialogs.
+
+**Fixed**
+
+* Live search sent queries shorter than the Minimum characters setting and showed no explanation. The browser check and the message now use the same value as the server.
+* The live search message asking for more characters was cleared before screen readers could announce it.
+* Live search used a minimum of three characters, instead of the default of four, when the Minimum characters setting was missing from the saved settings.
 
 = 4.6.1 =
 

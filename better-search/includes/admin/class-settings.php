@@ -125,6 +125,9 @@ class Settings {
 			'save_changes'         => esc_html__( 'Save Changes', 'better-search' ),
 			'reset_settings'       => esc_html__( 'Reset all settings', 'better-search' ),
 			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'better-search' ),
+			'reset_button_title'   => __( 'Reset settings?', 'better-search' ),
+			'reset_confirm_label'  => __( 'Reset all settings', 'better-search' ),
+			'cancel_label'         => __( 'Cancel' ),
 			'modified_field'       => esc_html__( 'Modified from default setting', 'better-search' ),
 			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'better-search' ),
 			'default_label'        => esc_html__( 'Default', 'better-search' ),
@@ -744,7 +747,7 @@ class Settings {
 			'min_char'                  => array(
 				'id'      => 'min_char',
 				'name'    => esc_html__( 'Minimum characters', 'better-search' ),
-				'desc'    => esc_html__( 'Minimum characters required for a fulltext search. If the search term has fewer characters, a LIKE search will be performed instead.', 'better-search' ),
+				'desc'    => esc_html__( 'Minimum characters required for a fulltext search. If the search term has fewer characters, a LIKE search will be performed instead. Live search also waits for this many characters before it sends a request.', 'better-search' ),
 				'type'    => 'number',
 				'default' => '4',
 				'size'    => 'small',

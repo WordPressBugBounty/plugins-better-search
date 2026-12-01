@@ -3,7 +3,7 @@
         'name' => 'webberzone/better-search',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'b32c352bc134962541bb3ad8eb6a6b58fd82d426',
+        'reference' => '81bb252b92bf836b2390aefd94f89902cfad701c',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'webberzone/better-search' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'b32c352bc134962541bb3ad8eb6a6b58fd82d426',
+            'reference' => '81bb252b92bf836b2390aefd94f89902cfad701c',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
