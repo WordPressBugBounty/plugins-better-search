@@ -2,7 +2,7 @@
 Contributors: webberzone, Ajay
 Tags: search, Better Search, related search, relevant search, relevance
 Donate link: https://wzn.io/donate-wz
-Stable tag: 4.6.2
+Stable tag: 4.6.3
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -132,6 +132,31 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 4.6.3 =
+
+Release date: 6 December 2026
+
+**Added**
+
+* Expiration dates and dismissal scopes for admin notices.
+* Result notices when deleting popular search terms.
+
+**Changed**
+
+* Admin notices can now appear on network admin screens.
+* Searching taxonomy terms is about twice as fast on large sites.
+* [Pro] Site targeting in WP-CLI commands uses `--site-url` to avoid WP-CLI's global `--url` option.
+* [Pro] Fuzzy search is several times faster for correctly spelled words, which no longer blend in loosely similar posts. Return `false` from `bsearch_fuzzy_skip_known_words` to restore the previous behavior.
+* [Pro] Fuzzy search matches both a misspelled word and its closest spelling-dictionary word, ranking the typed word first, which makes typo searches several times faster. The dictionary is now built whenever fuzzy search is on. Return `false` from `bsearch_fuzzy_expand_typos` to restore the previous behavior.
+* [Pro] Fuzzy search across multiple sites ranks matches without a per-row similarity function, which makes those searches several times faster.
+
+**Fixed**
+
+* Quoted search terms were not highlighted when inline formatting split them across HTML elements.
+* Deleting individual or bulk popular searches containing plus signs or special characters.
+* Destructive admin buttons, such as resetting settings or recreating tables, ran without asking for confirmation when the dialog script failed to load. They now fall back to the browser's confirmation prompt, and stay disabled when JavaScript is off.
+* Searches could go uncounted when WP Rocket cached the results page and delayed the search tracker.
+
 = 4.6.2 =
 
 **Changed**
@@ -192,8 +217,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 4.6.1 =
-Hardens the search statistics table. No action needed on existing sites.
-
-= 4.6.0 =
-Adds a count of searches with no results to the dashboard, and in Pro the terms behind it, new Abilities API tools and a daily AI cap for anonymous visitors. Search tracking is also hardened and rate limited. No action needed on existing sites.
+= 4.6.3 =
+Improves search tracking with WP Rocket, admin confirmation fallbacks, and popular search deletion. Pro: faster fuzzy and taxonomy search. No action needed on existing sites.

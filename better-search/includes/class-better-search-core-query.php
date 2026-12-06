@@ -1188,24 +1188,23 @@ class Better_Search_Core_Query extends \WP_Query {
 			}
 
 			if ( ! empty( $this->query_args['search_taxonomies'] ) ) {
-				// A JOIN multiplies rows (one per taxonomy term per post) and LIKE '%number%'
-				// on term names can match thousands of rows, causing execution-time timeouts.
-				// EXISTS checks only the terms belonging to each candidate post and
-				// short-circuits on the first match, so row count stays bounded.
-				$exists_op = ( 'NOT LIKE' === $like_op ) ? 'NOT EXISTS' : 'EXISTS';
-				$clause[]  = $wpdb->prepare(
-					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-					"{$exists_op} (
-						SELECT 1
-						FROM {$wpdb->term_relationships} AS bsq_sub_tr
-						INNER JOIN {$wpdb->term_taxonomy} AS bsq_sub_tt ON bsq_sub_tr.term_taxonomy_id = bsq_sub_tt.term_taxonomy_id
-						INNER JOIN {$wpdb->terms} AS bsq_sub_t ON bsq_sub_t.term_id = bsq_sub_tt.term_id
-						WHERE bsq_sub_tr.object_id = {$wpdb->posts}.ID
-						AND (bsq_sub_t.name LIKE %s OR bsq_sub_tt.description LIKE %s)
-					)",
-					$term,
-					$term
+				// Resolve the matching terms once from the small terms tables so the post check is one indexed semi-join, not a three-table join with LIKE per post.
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$tt_ids = $wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT tt.term_taxonomy_id FROM {$wpdb->terms} AS t INNER JOIN {$wpdb->term_taxonomy} AS tt ON t.term_id = tt.term_id WHERE t.name LIKE %s OR tt.description LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+						$term,
+						$term
+					)
 				);
+				$tt_ids = array_map( 'intval', $tt_ids );
+
+				if ( empty( $tt_ids ) ) {
+					$clause[] = ( 'NOT LIKE' === $like_op ) ? '1=1' : '0=1';
+				} else {
+					$in_op    = ( 'NOT LIKE' === $like_op ) ? 'NOT IN' : 'IN';
+					$clause[] = "{$wpdb->posts}.ID {$in_op} (SELECT object_id FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN (" . implode( ',', $tt_ids ) . '))';
+				}
 			}
 
 			if ( ! empty( $this->query_args['search_excerpt'] ) && ! $this->excerpt_in_fulltext_match ) {
@@ -2182,6 +2181,17 @@ class Better_Search_Core_Query extends \WP_Query {
 			// The topscore is the raw maximum, so it must not vary with the recency settings.
 			unset( $cache_attr['weight_recency'], $cache_attr['recency_halflife'] );
 		}
+
+		/**
+		 * Filters the attributes that make up the cache key.
+		 *
+		 * @since 4.6.3
+		 *
+		 * @param array                    $cache_attr Attributes hashed into the cache key.
+		 * @param Better_Search_Core_Query $instance   The Better_Search_Core_Query instance.
+		 * @param string                   $context    Context of the cache key: 'query' or 'ts'.
+		 */
+		$cache_attr = apply_filters( 'better_search_query_cache_attributes', $cache_attr, $this, $context );
 
 		return Cache::get_key( $cache_attr, $context );
 	}

@@ -115,6 +115,10 @@ class Statistics {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Better Search Popular Searches', 'better-search' ); ?></h1>
+			<?php
+			$this->pop_search_table->prepare_items();
+			$this->pop_search_table->display_delete_notices();
+			?>
 
 			<div id="poststuff">
 				<div id="post-body" class="metabox-holder columns-2">
@@ -123,10 +127,12 @@ class Statistics {
 							<form method="get">
 								<input type="hidden" name="page" value="<?php echo esc_attr( $page ); ?>" />
 								<?php
-								$this->pop_search_table->prepare_items();
 								$this->pop_search_table->search_box( __( 'Search Table', 'better-search' ), 'better-search' );
 								$this->pop_search_table->display();
 								?>
+							</form>
+							<form id="bsearch-delete-entry" method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=bsearch_popular_searches' ) ); ?>">
+								<?php wp_nonce_field( 'bsearch_delete_entry' ); ?>
 							</form>
 						</div>
 					</div>
