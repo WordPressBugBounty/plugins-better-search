@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'webberzone/better-search',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => '319b285c20c20779f0dbf11d587bd6a7bbb5b567',
+        'pretty_version' => 'v4.7.0',
+        'version' => '4.7.0.0',
+        'reference' => '648e16d3f4067acb9044c55227315fb3b77a6d8d',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'webberzone/better-search' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => '319b285c20c20779f0dbf11d587bd6a7bbb5b567',
+            'pretty_version' => 'v4.7.0',
+            'version' => '4.7.0.0',
+            'reference' => '648e16d3f4067acb9044c55227315fb3b77a6d8d',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
